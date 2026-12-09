@@ -17,8 +17,13 @@ Required:
 Optional:
     - authentication_mode
     - storage_account_key
-    - storage_account_key_key_vault_id (alternative to storage_account_key - read from Key Vault instead)
-    - storage_account_key_key_vault_secret_name (alternative to storage_account_key - read from Key Vault instead)
+    - storage_account_key_key_vault_id (with storage_account_key_key_vault_secret_name, reads storage_account_key from Key Vault instead)
+    - storage_account_key_key_vault_secret_name (with storage_account_key_key_vault_id, reads storage_account_key from Key Vault instead)
+    - timeouts (block):
+        - create (optional)
+        - delete (optional)
+        - read (optional)
+        - update (optional)
 EOT
 
   type = map(object({
@@ -39,6 +44,12 @@ EOT
       field_delimiter = optional(string)
       type            = string
     })
+    timeouts = optional(object({
+      create = optional(string)
+      delete = optional(string)
+      read   = optional(string)
+      update = optional(string)
+    }))
   }))
   validation {
     condition = alltrue([
